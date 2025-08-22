@@ -1,31 +1,34 @@
-import joblib
-from sklearn.feature_extraction.text import CountVectorizer
+import json, joblib
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
-# Example dummy training data
-X = ["hello", "hi", "bye", "goodbye", "thanks"]
-y = ["greeting", "greeting", "farewell", "farewell", "gratitude"]
+# Load training data
+with open("data/training_data.json", "r") as f:
+    data = json.load(f)
 
-# Build pipeline
+patterns, labels = [], []
+intents_map = {}
+
+# Loop through intents
+for item in data["intents"]:
+    tag = item["tag"]
+    intents_map[tag] = {"responses": item["responses"]}  # keep responses
+    for pattern in item["patterns"]:
+        patterns.append(pattern)
+        labels.append(tag)
+
+# Train pipeline
 pipeline = Pipeline([
-    ('vectorizer', CountVectorizer()),
-    ('classifier', LogisticRegression())
+    ("tfidf", TfidfVectorizer()),
+    ("clf", LogisticRegression(max_iter=1000))
 ])
-pipeline.fit(X, y)
+pipeline.fit(patterns, labels)
 
-# Define intents JSON-like structure
-intents = {
-    "greeting": {"responses": ["Hello!", "Hi there!", "Hey!"]},
-    "farewell": {"responses": ["Goodbye!", "See you!", "Take care!"]},
-    "gratitude": {"responses": ["You're welcome!", "No problem!", "Anytime!"]}
-}
-
-# Save as bundle
-bundle = {
+# Save pipeline + intents
+joblib.dump({
     "pipeline": pipeline,
-    "intents": intents
-}
-joblib.dump(bundle, "models/intent_pipeline.joblib")
+    "intents": intents_map
+}, "models/intent_pipeline.joblib")
 
-print("✅ intent_pipeline.joblib saved!")
+print("✅ intent_pipeline.joblib saved successfully")

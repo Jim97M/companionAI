@@ -1,0 +1,48 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hey",
+        "Hello",
+        "Good morning",
+        "Good evening",
+        "What's up?",
+        "How are you?"
+      ],
+      "responses": [
+        "Hello! How can I help you?",
+        "Hi there! What can I do for you today?"
+      ]
+    },
+    {
+      "tag": "working_hours",
+      "patterns": [
+        "What are your working hours?",
+        "When are you open?",
+        "What time do you start work?",
+        "Can you tell me your office hours?",
+        "Are you available on weekends?"
+      ],
+      "responses": [
+        "We are open from 9 AM to 6 PM, Monday through Friday.",
+        "Our working hours are weekdays, 9 in the morning until 6 in the evening."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Catch you later",
+        "Talk to you soon"
+      ],
+      "responses": [
+        "Goodbye! Have a great day!",
+        "See you soon!"
+      ]
+    }
+  ]
+}

@@ -1,26 +1,34 @@
-# scripts/train_intent_pipeline.py
-import joblib
-from sklearn.feature_extraction.text import CountVectorizer
+import json, joblib
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from sklearn.naive_bayes import MultinomialNB
 
-# Sample training data
-X = ["hello", "hi", "bye", "goodbye", "how are you"]
-y = ["greeting", "greeting", "farewell", "farewell", "greeting"]
+# Load training data
+with open("data/training_data.json", "r") as f:
+    data = json.load(f)
 
-# Create pipeline
+patterns, labels = [], []
+intents_map = {}
+
+# Loop through intents
+for item in data["intents"]:
+    tag = item["tag"]
+    intents_map[tag] = {"responses": item["responses"]}  # keep responses
+    for pattern in item["patterns"]:
+        patterns.append(pattern)
+        labels.append(tag)
+
+# Train pipeline
 pipeline = Pipeline([
-    ('vectorizer', CountVectorizer()),
-    ('classifier', MultinomialNB())
+    ("tfidf", TfidfVectorizer()),
+    ("clf", LogisticRegression(max_iter=1000))
 ])
+pipeline.fit(patterns, labels)
 
-pipeline.fit(X, y)
-
-# Save pipeline
-joblib.dump({'pipeline': pipeline, 'intents': {
-    'greeting': {"responses": ["Hi there!", "Hello!"]},
-    'farewell': {"responses": ["Goodbye!", "See you later!"]}
-}}, "models/intent_pipeline.joblib")
+# Save pipeline + intents
+joblib.dump({
+    "pipeline": pipeline,
+    "intents": intents_map
+}, "models/intent_pipeline.joblib")
 
 print("✅ intent_pipeline.joblib saved successfully")
-
