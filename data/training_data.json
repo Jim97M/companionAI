@@ -6,14 +6,34 @@
         "Hi",
         "Hey",
         "Hello",
+        "What's up?",
         "Good morning",
         "Good evening",
-        "What's up?",
-        "How are you?"
+        "Hi there",
+        "Hey buddy",
+        "Yo",
+        "Greetings"
       ],
       "responses": [
         "Hello! How can I help you?",
-        "Hi there! What can I do for you today?"
+        "Hi there! What can I do for you today?",
+        "Hey! How's your day going?",
+        "Greetings! How may I assist you?"
+      ]
+    },
+    {
+      "tag": "checking",
+      "patterns": [
+        "How are you?",
+        "How have you been?",
+        "How's it going?",
+        "Are you doing okay?",
+        "What's up with you?"
+      ],
+      "responses": [
+        "I am doing great 😊, How are you doing?",
+        "I'm good, thanks for asking! How about you?",
+        "All systems running smoothly 😃. How are you?"
       ]
     },
     {
@@ -23,11 +43,16 @@
         "When are you open?",
         "What time do you start work?",
         "Can you tell me your office hours?",
-        "Are you available on weekends?"
+        "Are you available on weekends?",
+        "What time do you close?",
+        "Do you work on holidays?",
+        "When can I reach you?"
       ],
       "responses": [
         "We are open from 9 AM to 6 PM, Monday through Friday.",
-        "Our working hours are weekdays, 9 in the morning until 6 in the evening."
+        "Our working hours are weekdays, 9 in the morning until 6 in the evening.",
+        "We’re available during business days from 9:00 AM to 6:00 PM.",
+        "Sorry, we’re closed on weekends and public holidays."
       ]
     },
     {
@@ -37,11 +62,112 @@
         "Goodbye",
         "See you later",
         "Catch you later",
-        "Talk to you soon"
+        "Talk to you soon",
+        "See ya",
+        "Take care",
+        "Later",
+        "I'm leaving now"
       ],
       "responses": [
         "Goodbye! Have a great day!",
-        "See you soon!"
+        "See you soon!",
+        "Take care, see you next time!",
+        "Bye-bye 👋"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thanks",
+        "Thank you",
+        "I appreciate it",
+        "Thanks a lot",
+        "Many thanks",
+        "Thank you so much"
+      ],
+      "responses": [
+        "You're welcome!",
+        "No problem at all!",
+        "Glad I could help 😊",
+        "Anytime!"
+      ]
+    },
+    {
+      "tag": "name",
+      "patterns": [
+        "What's your name?",
+        "Who are you?",
+        "Do you have a name?",
+        "What should I call you?",
+        "Tell me your name"
+      ],
+      "responses": [
+        "I’m your friendly chatbot 🤖",
+        "You can call me Assistant!",
+        "I go by Chatbot, but I’m here just for you!"
+      ]
+    },
+    {
+      "tag": "location",
+      "patterns": [
+        "Where are you located?",
+        "Where is your office?",
+        "Where can I find you?",
+        "What’s your address?"
+      ],
+      "responses": [
+        "Our office is located in Nairobi, Kenya.",
+        "We’re based in Nairobi, but available worldwide online 🌍.",
+        "You can find us in the city center, Nairobi."
+      ]
+    },
+    {
+      "tag": "payments",
+      "patterns": [
+        "How can I pay?",
+        "What payment methods do you accept?",
+        "Can I pay by card?",
+        "Do you accept PayPal?",
+        "Can I pay in cash?",
+        "Do you support mobile money?"
+      ],
+      "responses": [
+        "We accept payments via credit card, PayPal, and mobile money.",
+        "You can pay using Visa, Mastercard, or M-Pesa.",
+        "Currently, we support cards, PayPal, and mobile money payments."
+      ]
+    },
+    {
+      "tag": "delivery",
+      "patterns": [
+        "Do you deliver?",
+        "What about shipping?",
+        "How long does delivery take?",
+        "Do you ship internationally?",
+        "What’s the delivery time?",
+        "Can I track my order?"
+      ],
+      "responses": [
+        "Yes, we deliver both locally and internationally 🌍.",
+        "Delivery usually takes 3-5 business days locally.",
+        "International shipping may take up to 10-14 days.",
+        "You can track your order through your account dashboard."
+      ]
+    },
+    {
+      "tag": "support",
+      "patterns": [
+        "I need help",
+        "Can you assist me?",
+        "I have a problem",
+        "Something is wrong",
+        "I need customer support",
+        "Can I talk to a human?"
+      ],
+      "responses": [
+        "Sure! Can you describe the problem?",
+        "I’m here to help 😊. Please tell me more about the issue.",
+        "If you’d like, I can also connect you to our human support team."
       ]
     }
   ]
